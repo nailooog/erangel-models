@@ -26,7 +26,7 @@ pubg.gs 的 ballistics 页给出的基础值是 `Hit damage`（Projectile hit da
 | Kar98k | 7.62 mm | 79 | 39 | 760 m/s | 5 |
 | AWM | .300 Magnum | 105 | 32 | 945 m/s | 5 |
 
-> ⚠️ 武器概览页还有一列 `Damage`（AKM 为 40、M416 为 39），那是按参考距离/取整后的展示值；和 TTK 表对不上是因为口径不同。本书统一采用 ballistics 页的基础伤害，因为它和 TTK 表是同一套计算。
+> ⚠️ 武器概览页还有一列 `Damage`（AKM 为 40、M416 为 39），那是按参考距离/取整后的展示值；和 TTK 表对不上是因为口径不同。计算统一采用 ballistics 页的基础伤害，因为它和 TTK 表是同一套计算。
 
 ## 2. 命中区倍率
 
@@ -42,7 +42,7 @@ pubg.gs 的 ballistics 页给出的基础值是 `Hit damage`（Projectile hit da
 
 不同武器类别倍率不同。pubg.gs 的 damage 页给出按类别（Rifle / DMR / SMG / Sniper / Shotgun / LMG / Pistol / Crossbow / Melee）的完整表。例如狙击枪躯干 ×1.3、霰弹枪躯干 ×0.9、头部倍率从 1.5 到 2.5 不等。
 
-命中区内部还有骨骼细分：AKM 躯干 38–44（5 根骨骼）、头部 70.5–94（2 根骨骼）。建模时通常取均值或按骨骼权重加权；本书公式默认用区间均值。
+命中区内部还有骨骼细分：AKM 躯干 38–44（5 根骨骼）、头部 70.5–94（2 根骨骼）。建模时通常取均值或按骨骼权重加权；上述公式默认用区间均值。
 
 ## 3. 护甲减伤
 

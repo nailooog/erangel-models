@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import site from '@site/src/data/site.json';
 import matches from '@site/src/data/matches.json';
 import mapData from '@site/src/data/map.json';
@@ -47,18 +48,18 @@ const CHAPTERS = [
 const FEATURES = [
   {
     icon: 'DATA',
-    title: '数字都来自真实文件',
-    desc: '每个数字都标注来源文件与字段，不用“据说”“大约”糊弄；你可以自己复现。',
+    title: '从文件到公式',
+    desc: '每个机制先给出游戏文件中的原始数值与字段，再写成可计算的关系式。',
   },
   {
     icon: 'LAB',
-    title: '图表可以动手',
-    desc: '蓝圈时间轴、缩圈动画、交互地图、TTK 计算器、弹道实验台、下一圈模拟器——不是截图。',
+    title: '从数据到检验',
+    desc: '每个模型给出样本量、假设与失效条件；图表可以改参数，结论可以复核。',
   },
   {
     icon: 'MATH',
-    title: '先讲清楚再建模',
-    desc: '每个模型都从机制出发：先写清楚假设与变量，再推公式，最后说清它什么时候会失效。',
+    title: '从单点到系统',
+    desc: '伤害、弹道、地形、资源、蓝圈逐步组合，最终落到整局的生存与决策。',
   },
 ];
 
@@ -72,6 +73,7 @@ const LABS = [
 ];
 
 export default function Home() {
+  const coverImg = useBaseUrl('/img/cover-square.webp');
   return (
     <Layout
       title="绝地建模 · PUBG 数据的数学方法"
@@ -84,8 +86,8 @@ export default function Home() {
             <h1 className="em-hero__title">绝地建模</h1>
             <div className="em-hero__title-en">PUBG DATA → MATHEMATICAL MODELS</div>
             <p className="em-hero__desc">
-              一本用 PUBG 真实数据写成的数学建模教程。我们不满足于“大致如此”：每个机制给出文件中的
-              原始数值，每个模型写清假设、公式与失效边界，每张关键图表都能在浏览器里动手改参数。
+              用游戏文件里的原始数值与真实对局数据，把 PUBG 的机制拆成可计算的模型：
+              伤害与 TTK、弹道与提前量、地形与资源、蓝圈与下一圈预测。
             </p>
             <div className="em-hero__actions">
               <Link className="em-btn em-btn--solid" to="/docs/intro">
@@ -96,13 +98,11 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="em-hero__radar" aria-hidden="true">
-            <div className="em-hero__sweep" />
-            <div className="em-hero__cross" style={{'--em-cross-h': '180px'}} />
-            <span className="em-hero__dot" style={{left: '62%', top: '38%'}} />
-            <span className="em-hero__dot em-hero__dot--red" style={{left: '36%', top: '58%'}} />
-            <span className="em-hero__dot" style={{left: '46%', top: '70%', animationDelay: '1.1s'}} />
-            <span className="em-hero__label">ERANGEL · 8160 M</span>
+          <div className="em-hero__cover">
+            <img
+              src={coverImg}
+              alt="Erangel 数据封面：真实对局圈型、落点热力、物资刷新点与载具点"
+            />
           </div>
         </header>
 
@@ -110,7 +110,7 @@ export default function Home() {
           <div className="em-home-section__head">
             <h2 className="em-home-section__title">数据体量</h2>
             <p className="em-home-section__desc">
-              数字来自本地数据仓库的实测统计；全部是真实对局原始记录与游戏文件抽取，而不是聚合后的“二手指标”。
+              下列数字都来自对局原始记录与游戏文件；每个数字的统计口径在各章分别说明。
             </p>
           </div>
           <div className="em-stats">
@@ -141,8 +141,8 @@ export default function Home() {
 
         <section className="em-home-section">
           <div className="em-home-section__head">
-            <h2 className="em-home-section__title">这本书怎么做</h2>
-            <p className="em-home-section__desc">三条原则，决定了它和“资料汇编”不一样。</p>
+            <h2 className="em-home-section__title">三条线索</h2>
+            <p className="em-home-section__desc">数据、机制、模型，沿着同一条链向前。</p>
           </div>
           <div className="em-cards">
             {FEATURES.map((f) => (
@@ -179,7 +179,7 @@ export default function Home() {
           <div className="em-home-section__head">
             <h2 className="em-home-section__title">六个可以动手的实验</h2>
             <p className="em-home-section__desc">
-              图片不是“配图”，而是本章模型的可操作界面：改一个参数，看结论怎么变。
+              每个实验对应一章的核心模型；改动参数，观察结论如何变化。
             </p>
           </div>
           <div className="em-cards">
@@ -203,9 +203,6 @@ export default function Home() {
               直接看伤害模型
             </Link>
           </div>
-          <p className="em-note" style={{marginTop: '1.2rem'}}>
-            {site.titleEn} · v{site.version} · 数据快照 {site.dataVersion}
-          </p>
         </div>
       </main>
     </Layout>

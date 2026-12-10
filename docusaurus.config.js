@@ -40,9 +40,7 @@ const config = {
           sidebarPath: './sidebars.js',
           remarkPlugins: [remarkMath],
           rehypePlugins: [[rehypeKatex, {strict: false, throwOnError: false}]],
-          showLastUpdateTime: true,
           breadcrumbs: true,
-          editUrl: 'https://github.com/nailooog/erangel-models/tree/main/',
         },
         blog: false,
         theme: {
@@ -118,11 +116,10 @@ const config = {
                 href: 'https://github.com/nailooog/erangel-models',
               },
               {label: '数据来源与许可', to: '/docs/data/repository#数据来源与许可'},
-              {label: '第三方字体许可', to: '/docs/intro#字体与第三方资源'},
             ],
           },
         ],
-        copyright: `绝地建模 · Erangel Models — 内容 CC BY-NC-SA 4.0，代码 MIT，字体 OFL。Built with Docusaurus.`,
+        copyright: `绝地建模 · Erangel Models — 内容 CC BY-NC-SA 4.0，代码 MIT，字体 OFL。`,
       },
       prism: {
         theme: prismThemes.oneDark,

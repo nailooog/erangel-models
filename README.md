@@ -1,5 +1,7 @@
 # 绝地建模 · Erangel Models
 
+![封面](static/img/social-card.png)
+
 > 用 PUBG 真实数据讲数学建模的开源电子书。Docusaurus 3 站点，包含可交互的蓝圈时间轴、真实对局缩圈动画、海岛交互地图、TTK 计算器、弹道实验台与下一圈模拟器。
 
 中文书名：**《绝地建模：PUBG 数据的数学方法》**
@@ -69,5 +71,5 @@ python3 scripts/extract-data.py --data-root ../data
 
 - 文字与原创图表：**CC BY-NC-SA 4.0**；
 - 站点代码与交互组件：**MIT**；
-- 字体：SIL Open Font License 1.1（Bebas Neue、ZCOOL QingKe HuangYou、Inter），详见 `THIRD_PARTY_NOTICES.md`；
+- 字体：SIL Open Font License 1.1（Smiley Sans、Noto Sans SC、Barlow Condensed、Black Ops One、Teko、JetBrains Mono），详见 `THIRD_PARTY_NOTICES.md`；
 - 引用的 PUBG 游戏数据、Kaggle 数据集与第三方资源：版权归原权利人，转载前核对原始许可。

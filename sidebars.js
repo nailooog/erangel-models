@@ -3,7 +3,7 @@
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
   tutorialSidebar: [
-    {type: 'doc', id: 'intro', label: '序章 · 这本书讲什么'},
+    {type: 'doc', id: 'intro', label: '序章'},
     {
       type: 'category',
       label: '一 · 数据与坐标',

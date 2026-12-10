@@ -71,7 +71,7 @@ $$
 T^2 = n(\bar\Delta)^T S^{-1}\bar\Delta
 $$
 
-其中 $S$ 是样本协方差。本书的 `empirical.shiftSamples` 就是给这类检验准备的数据。
+其中 $S$ 是样本协方差。`empirical.shiftSamples` 就是给这类检验准备的数据。
 
 ## 4. 经验分布模型
 
