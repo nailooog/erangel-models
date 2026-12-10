@@ -1,13 +1,13 @@
 // 全局 CSS：字体、PUBG 风格暗色主题、文档排版与交互组件样式
 @font-face {
   font-family: 'Bebas Neue';
-  src: url('./fonts/BebasNeue-Regular.ttf') format('truetype');
+  src: url('./fonts/BebasNeue-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'ZCOOL QingKe HuangYou';
-  src: url('./fonts/ZCOOLQingKeHuangYou-Regular.ttf') format('truetype');
+  src: url('./fonts/ZCOOLQingKeHuangYou-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
@@ -226,6 +226,14 @@ body {
   border: 1px solid var(--em-line);
   border-radius: 4px;
   box-shadow: none;
+  background: #0e1116 !important;
+}
+.theme-code-block pre,
+.theme-code-block code {
+  background: transparent !important;
+}
+.theme-code-block code {
+  color: #e7e2d6;
 }
 .theme-doc-markdown hr {
   border-color: var(--em-line);
@@ -629,10 +637,17 @@ body {
 .em-hero__title-en {
   display: block;
   font-family: 'Bebas Neue', var(--ifm-heading-font-family);
-  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
-  letter-spacing: 0.24em;
+  font-size: clamp(1.15rem, 2.35vw, 1.85rem);
+  letter-spacing: 0.16em;
+  white-space: nowrap;
   color: var(--em-amber);
   margin-bottom: 1.1rem;
+}
+@media (max-width: 640px) {
+  .em-hero__title-en {
+    white-space: normal;
+    letter-spacing: 0.1em;
+  }
 }
 .em-hero__desc {
   max-width: 36rem;

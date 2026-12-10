@@ -21,8 +21,10 @@ const config = {
   trailingSlash: false,
 
   onBrokenLinks: 'warn',
-  onBrokenMarkdownLinks: 'warn',
   onBrokenAnchors: 'warn',
+  markdown: {
+    hooks: {onBrokenMarkdownLinks: 'warn'},
+  },
 
   i18n: {
     defaultLocale: 'zh-Hans',
@@ -128,9 +130,6 @@ const config = {
         additionalLanguages: ['python', 'json', 'bash', 'r'],
       },
       tableOfContents: {minHeadingLevel: 2, maxHeadingLevel: 4},
-      docs: {
-        sidebar: {hideable: false, autoCollapseCategories: false},
-      },
     }),
 };
 

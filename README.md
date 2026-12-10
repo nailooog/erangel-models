@@ -11,7 +11,7 @@ English: *Erangel Models — Mathematical Modeling with PUBG Data*
 
 ```bash
 npm install
-npm start          # 开发服务器 http://localhost:3000
+npm start          # 开发服务器 http://localhost:3000/erangel-models/
 npm run build      # 生产构建，输出到 build/
 npm run serve      # 本地预览生产构建
 ```

@@ -36,14 +36,18 @@ description: 公开 telemetry 与电竞 matchlog 的结构、采样方式、AI �
 | 事件 | 数量 | 真人 | AI |
 |---|---:|---:|---:|
 | `LogPlayerPosition` | 491,548 | 222,301 | 269,247 |
-| `LogPlayerTakeDamage` | 399,957 | 68,163 | 100,923 |
-| `LogPlayerAttack` | 188,481 | 188,481 | 0 |
-| `LogItemPickup` | 129,333 | 129,333 | 0 |
-| `LogHeal` | 248,362 | 120,716 | 127,646 |
-| `LogItemEquip` | 96,245 | 49,053 | 47,192 |
-| `LogItemUse` | 46,907 | 37,675 | 9,232 |
+| `LogPlayerTakeDamage` | 399,957 | — | — |
+| `LogPlayerAttack` | 188,481 | — | — |
+| `LogItemPickup` | 129,333 | — | — |
+| `LogHeal` | 248,362 | — | — |
+| `LogItemEquip` | 96,245 | — | — |
+| `LogItemUse` | 46,907 | — | — |
 | `LogPlayerKillV2` | 6,167 | 4,172 | 1,489 |
 | `LogParachuteLanding` | 10,443 | 3,108 | — |
+
+:::note 关于真人/AI 分列
+表中只有 `LogPlayerPosition`、`LogPlayerKillV2`、`LogParachuteLanding` 能稳定区分真人/AI（其余事件的 actor 字段口径不一致，暂不拆分）；位置事件里 AI 占 55%，这是必须过滤的原因。
+:::
 
 :::warning 先过滤 AI
 “真人/AI”列不是装饰：位置事件里 55% 是 AI。AI 的移动是脚本生成的，混进轨迹分析会严重扭曲速度、路径与落点分布。
@@ -89,7 +93,6 @@ def is_human(character):
 | 落点 | 229,349 |
 | 圈快照 | 571,131 |
 | 空投包 | 15,085 |
-| 队伍 / 玩家 | 1,101 / 8,959 |
 
 <ErangelMap defaultLayers={['heat', 'pois']} />
 
@@ -121,7 +124,7 @@ for path in glob.glob("data/.../matchlogs/**/*.json", recursive=True):
 
 ## 4. 采样带来的限制
 
-- **10 秒间隔**：两次采样之间的移动只能猜；速度估计在静止/载具切换时会跳变；
+- **约 10 秒间隔**：两次采样之间的移动只能猜；速度估计在静止/载具切换时会跳变；
 - **事件时间不齐**：不同事件的时间精度不同（位置约 10 s，击杀是精确秒）；
 - **缺失字段**：电竞 matchlog 没有血量、弹药、物资、护甲等状态；公开 telemetry 有部分，但只有 65 场海岛；
 - **不同版本**：LWC 与公开 telemetry 的版本不同，跨源比较要先对齐机制。
