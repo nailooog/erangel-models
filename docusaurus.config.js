@@ -56,7 +56,7 @@ const config = {
       metadata: [
         {
           name: 'keywords',
-          content: 'PUBG, Erangel, 数学建模, 数据科学, 绝地求生, Docusaurus',
+          content: 'PUBG, Erangel, 数学建模, 数据科学, 绝地求生',
         },
         {
           name: 'description',
@@ -66,8 +66,8 @@ const config = {
       ],
       image: 'img/social-card.png',
       colorMode: {
-        defaultMode: 'dark',
-        disableSwitch: true,
+        defaultMode: 'light',
+        disableSwitch: false,
         respectPrefersColorScheme: false,
       },
       navbar: {
@@ -122,7 +122,7 @@ const config = {
         copyright: `绝地建模 · Erangel Models — 内容 CC BY-NC-SA 4.0，代码 MIT，字体 OFL。`,
       },
       prism: {
-        theme: prismThemes.oneDark,
+        theme: prismThemes.github,
         darkTheme: prismThemes.oneDark,
         additionalLanguages: ['python', 'json', 'bash', 'r'],
       },

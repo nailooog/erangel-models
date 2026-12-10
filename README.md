@@ -5,6 +5,8 @@
 > 用 PUBG 真实数据讲数学建模的开源电子书。Docusaurus 3 站点，包含可交互的蓝圈时间轴、真实对局缩圈动画、海岛交互地图、TTK 计算器、弹道实验台与下一圈模拟器。
 
 中文书名：**《绝地建模：PUBG 数据的数学方法》**
+
+> 默认白天主题，右上角可切换黑夜主题；两套主题使用同一套设计 token。
 English: *Erangel Models — Mathematical Modeling with PUBG Data*
 
 ## 本地运行
@@ -61,6 +63,8 @@ python3 scripts/extract-data.py --data-root ../data
 4. 工作流会自动构建并发布；也可本地 `npm run build` 后用 `npm run deploy`（需要 gh-pages 权限）。
 
 ## 写作与贡献
+
+开发与内容规范见 [CONTRIBUTING.md](CONTRIBUTING.md)：页面禁止出现开发过程/工具链/维护信息，默认白天主题并支持黑夜主题，提交前必须通过 `npm run check:content`。
 
 - 新增章节：在 `docs/` 对应目录新增 `.md`/`.mdx`，并在 `sidebars.js` 注册；
 - 新增交互组件：放在 `src/components/`，在 `src/theme/MDXComponents.js` 注册后即可在 MDX 中直接使用；
