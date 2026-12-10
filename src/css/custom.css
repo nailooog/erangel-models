@@ -1,0 +1,1060 @@
+// 全局 CSS：字体、PUBG 风格暗色主题、文档排版与交互组件样式
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('./fonts/BebasNeue-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ZCOOL QingKe HuangYou';
+  src: url('./fonts/ZCOOLQingKeHuangYou-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------ 主题变量 */
+:root {
+  --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --ifm-font-family-monospace: 'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas,
+    monospace;
+  --ifm-heading-font-family: 'Bebas Neue', 'ZCOOL QingKe HuangYou', var(--ifm-font-family-base);
+  --ifm-font-size-base: 16px;
+  --ifm-line-height-base: 1.78;
+  --ifm-code-font-size: 92%;
+  --ifm-background-color: #0a0b0d;
+  --ifm-background-surface-color: #121418;
+  --ifm-navbar-background-color: rgba(10, 11, 13, 0.92);
+  --ifm-footer-background-color: #0a0b0d;
+  --ifm-color-content: #e9e5db;
+  --ifm-color-content-secondary: #9d9a90;
+  --ifm-heading-color: #f4efe4;
+  --ifm-color-primary: #f2a900;
+  --ifm-color-primary-dark: #da9800;
+  --ifm-color-primary-darker: #cc8f00;
+  --ifm-color-primary-darkest: #a87600;
+  --ifm-color-primary-light: #ffb81c;
+  --ifm-color-primary-lighter: #ffc03d;
+  --ifm-color-primary-lightest: #ffd270;
+  --ifm-link-color: #f2b53d;
+  --ifm-link-hover-color: #ffd270;
+  --ifm-toc-border-color: #242830;
+  --ifm-menu-color: #b9b4a8;
+  --ifm-menu-color-active: #f2a900;
+  --ifm-menu-color-background-active: rgba(242, 169, 0, 0.08);
+  --ifm-menu-color-background-hover: rgba(255, 255, 255, 0.04);
+  --ifm-table-border-color: #262a32;
+  --ifm-table-stripe-background: rgba(255, 255, 255, 0.02);
+  --ifm-table-head-background: #15181d;
+  --ifm-hr-border-color: #262a32;
+  --ifm-card-background-color: #121418;
+  --ifm-global-radius: 4px;
+  --ifm-button-border-radius: 3px;
+  --ifm-breadcrumb-color-active: #f2a900;
+  --ifm-breadcrumb-item-background-active: rgba(242, 169, 0, 0.08);
+  --ifm-dropdown-background-color: #16191f;
+  --docusaurus-highlighted-code-line-bg: rgba(242, 169, 0, 0.12);
+  --em-line: #262a32;
+  --em-line-strong: #343a45;
+  --em-amber: #f2a900;
+  --em-red: #d93a2b;
+  --em-teal: #6fd1bd;
+  --em-blue: #6aa9ff;
+  --em-paper: #121418;
+  --em-paper-2: #171b21;
+  --em-muted: #9d9a90;
+  --em-mono: var(--ifm-font-family-monospace);
+}
+
+/* 背景：极淡的网格 + 顶部雷达光晕，避免纯黑单调 */
+body {
+  background-color: var(--ifm-background-color);
+  background-image:
+    radial-gradient(1100px 480px at 78% -10%, rgba(242, 169, 0, 0.07), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* ------------------------------------------------------------ 导航与页脚 */
+.navbar {
+  border-bottom: 1px solid var(--em-line);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.navbar__title {
+  font-family: 'ZCOOL QingKe HuangYou', var(--ifm-heading-font-family);
+  font-size: 1.32rem;
+  letter-spacing: 0.06em;
+  color: #f4efe4;
+}
+.navbar__logo img {
+  height: 30px;
+  width: 30px;
+}
+.navbar__link {
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  color: #cfcabd;
+}
+.navbar__link--active,
+.navbar__link:hover {
+  color: var(--em-amber);
+}
+.navbar__item.navbar__link[href*='github'] {
+  border: 1px solid var(--em-line-strong);
+  border-radius: 3px;
+  padding: 0.28rem 0.7rem;
+  margin-left: 0.35rem;
+  color: #e9e5db;
+}
+.navbar__item.navbar__link[href*='github']:hover {
+  border-color: var(--em-amber);
+  color: var(--em-amber);
+}
+.footer {
+  border-top: 1px solid var(--em-line);
+  padding: 3.2rem 0 2rem;
+}
+.footer__title {
+  font-family: 'ZCOOL QingKe HuangYou', var(--ifm-heading-font-family);
+  font-size: 1.02rem;
+  letter-spacing: 0.08em;
+  color: var(--em-amber);
+  text-transform: uppercase;
+}
+.footer__link-item {
+  color: #a9a49a;
+  font-size: 0.9rem;
+}
+.footer__link-item:hover {
+  color: #f4efe4;
+}
+.footer__copyright {
+  color: #77746c;
+  font-size: 0.8rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--em-line);
+  padding-top: 1.2rem;
+}
+
+/* ------------------------------------------------------------ 文档排版 */
+.theme-doc-markdown {
+  font-size: 1.02rem;
+}
+.theme-doc-markdown p,
+.theme-doc-markdown li {
+  color: #ddd8cc;
+}
+.theme-doc-markdown h1 {
+  font-size: clamp(2.1rem, 5vw, 3.3rem);
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid var(--em-amber);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+.theme-doc-markdown h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-top: 3rem;
+  padding-left: 0.7rem;
+  border-left: 4px solid var(--em-amber);
+  letter-spacing: 0.02em;
+}
+.theme-doc-markdown h3 {
+  font-size: 1.22rem;
+  margin-top: 2rem;
+  color: #f2b53d;
+  letter-spacing: 0.02em;
+}
+.theme-doc-markdown h4 {
+  font-family: var(--ifm-font-family-base);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #cfcabd;
+}
+.theme-doc-markdown strong {
+  color: #fff8e8;
+}
+.theme-doc-markdown a {
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(242, 169, 0, 0.45);
+}
+.theme-doc-markdown a:hover {
+  border-bottom-style: solid;
+}
+.theme-doc-markdown blockquote {
+  border-left: 3px solid var(--em-amber);
+  background: rgba(242, 169, 0, 0.05);
+  color: #c9c3b6;
+  font-style: normal;
+  padding: 0.9rem 1.2rem;
+}
+.theme-doc-markdown table {
+  font-size: 0.9rem;
+  display: table;
+  width: 100%;
+}
+.theme-doc-markdown table th {
+  font-family: var(--ifm-font-family-base);
+  font-weight: 700;
+  color: #f4efe4;
+  letter-spacing: 0.02em;
+}
+.theme-doc-markdown table td,
+.theme-doc-markdown table th {
+  padding: 0.5rem 0.7rem;
+}
+.theme-doc-markdown code {
+  border: 1px solid #2b3038;
+  background: #171b21;
+  color: #f2c96b;
+  padding: 0.12rem 0.32rem;
+}
+.theme-doc-markdown pre code {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.theme-code-block {
+  border: 1px solid var(--em-line);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.theme-doc-markdown hr {
+  border-color: var(--em-line);
+}
+.pagination-nav__link {
+  border: 1px solid var(--em-line);
+  background: var(--em-paper);
+}
+.pagination-nav__link:hover {
+  border-color: var(--em-amber);
+}
+.table-of-contents {
+  font-size: 0.82rem;
+  border-left: 1px solid var(--em-line);
+}
+.table-of-contents__link--active {
+  color: var(--em-amber);
+  font-weight: 700;
+}
+.breadcrumbs__link {
+  color: var(--em-muted);
+}
+.breadcrumbs__item--active .breadcrumbs__link {
+  background: rgba(242, 169, 0, 0.1);
+  color: var(--em-amber);
+}
+
+/* 侧边栏 */
+.menu {
+  font-size: 0.9rem;
+}
+.menu__list-item-collapsible > .menu__link {
+  font-family: 'ZCOOL QingKe HuangYou', var(--ifm-heading-font-family);
+  letter-spacing: 0.06em;
+  color: #d8d2c4;
+  text-transform: none;
+}
+.menu__link--active {
+  border-left: 2px solid var(--em-amber);
+  border-radius: 0;
+  font-weight: 700;
+}
+.menu__link {
+  border-radius: 0;
+  padding: 0.4rem 0.75rem;
+}
+.menu__caret::before {
+  opacity: 0.6;
+}
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--em-line) !important;
+}
+.theme-doc-sidebar-menu {
+  padding: 1rem 0.7rem;
+}
+.theme-doc-toc-desktop {
+  padding-left: 1.4rem;
+}
+
+/* ------------------------------------------------------------ 通用组件 */
+.em-kicker {
+  font-family: 'Bebas Neue', 'ZCOOL QingKe HuangYou', var(--ifm-heading-font-family);
+  letter-spacing: 0.24em;
+  font-size: 0.86rem;
+  color: var(--em-amber);
+  text-transform: uppercase;
+}
+.em-mono {
+  font-family: var(--em-mono);
+}
+.em-muted {
+  color: var(--em-muted);
+}
+.em-note {
+  font-size: 0.86rem;
+  color: var(--em-muted);
+}
+
+.em-callout {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  margin: 1.6rem 0;
+  background: var(--em-paper-2);
+  border: 1px solid var(--em-line);
+  border-left: 3px solid var(--em-amber);
+  border-radius: 4px;
+}
+.em-callout__icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--em-line-strong);
+  border-radius: 50%;
+  font-size: 0.9rem;
+  color: var(--em-amber);
+}
+.em-callout__title {
+  font-family: 'ZCOOL QingKe HuangYou', var(--ifm-heading-font-family);
+  font-size: 1.06rem;
+  letter-spacing: 0.04em;
+  color: #f4efe4;
+  margin-bottom: 0.2rem;
+}
+.em-callout p:last-child {
+  margin-bottom: 0;
+}
+.em-callout--warn {
+  border-left-color: var(--em-red);
+}
+.em-callout--warn .em-callout__icon {
+  color: var(--em-red);
+}
+.em-callout--data {
+  border-left-color: var(--em-teal);
+}
+.em-callout--data .em-callout__icon {
+  color: var(--em-teal);
+}
+.em-callout--quote {
+  border-left-color: #8b8578;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.em-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.9rem;
+  margin: 1.8rem 0;
+}
+.em-stat {
+  background: var(--em-paper);
+  border: 1px solid var(--em-line);
+  padding: 1rem 1.05rem;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.em-stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.4rem;
+  height: 2px;
+  background: var(--em-amber);
+}
+.em-stat__value {
+  font-family: 'Bebas Neue', 'ZCOOL QingKe HuangYou', var(--ifm-heading-font-family);
+  font-size: 2.15rem;
+  line-height: 1.05;
+  color: #fff8e8;
+  letter-spacing: 0.03em;
+}
+.em-stat__unit {
+  font-size: 0.82rem;
+  color: var(--em-amber);
+  margin-left: 0.15rem;
+}
+.em-stat__label {
+  margin-top: 0.3rem;
+  color: #cfcabd;
+  font-size: 0.9rem;
+}
+.em-stat__note {
+  margin-top: 0.25rem;
+  color: var(--em-muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+/* 交互实验容器 */
+.em-lab {
+  margin: 2rem 0 2.4rem;
+  border: 1px solid var(--em-line-strong);
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 140px), var(--em-paper);
+  overflow: hidden;
+}
+.em-lab__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--em-line);
+  background: rgba(0, 0, 0, 0.18);
+}
+.em-lab__title {
+  font-family: 'ZCOOL QingKe HuangYou', var(--ifm-heading-font-family);
+  font-size: 1.06rem;
+  letter-spacing: 0.05em;
+  color: #f4efe4;
+}
+.em-lab__hint {
+  font-size: 0.76rem;
+  color: var(--em-muted);
+  letter-spacing: 0.02em;
+}
+.em-lab__body {
+  padding: 1.1rem;
+}
+.em-lab__foot {
+  padding: 0.7rem 1.1rem;
+  border-top: 1px solid var(--em-line);
+  font-size: 0.76rem;
+  color: var(--em-muted);
+  line-height: 1.6;
+}
+.em-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.2rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+.em-field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 120px;
+}
+.em-field > span {
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--em-muted);
+  text-transform: uppercase;
+}
+.em-input,
+.em-select {
+  background: #0f1115;
+  color: #ece8df;
+  border: 1px solid var(--em-line-strong);
+  border-radius: 3px;
+  padding: 0.4rem 0.5rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  outline: none;
+}
+.em-input:focus,
+.em-select:focus {
+  border-color: var(--em-amber);
+}
+.em-range {
+  accent-color: var(--em-amber);
+  width: 100%;
+}
+.em-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--em-amber);
+  color: var(--em-amber);
+  background: rgba(242, 169, 0, 0.06);
+  border-radius: 3px;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+.em-btn:hover {
+  background: rgba(242, 169, 0, 0.16);
+  color: #ffd270;
+}
+.em-btn--solid {
+  background: var(--em-amber);
+  color: #14100a;
+  font-weight: 700;
+}
+.em-btn--solid:hover {
+  background: #ffc03d;
+  color: #14100a;
+}
+.em-btn--ghost {
+  border-color: var(--em-line-strong);
+  color: #cfcabd;
+  background: transparent;
+}
+.em-btn--ghost:hover {
+  border-color: var(--em-amber);
+  color: var(--em-amber);
+}
+.em-btn[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.em-seg {
+  display: inline-flex;
+  border: 1px solid var(--em-line-strong);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.em-seg button {
+  background: transparent;
+  color: #b9b4a8;
+  border: 0;
+  padding: 0.36rem 0.7rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-family: inherit;
+  border-right: 1px solid var(--em-line);
+}
+.em-seg button:last-child {
+  border-right: 0;
+}
+.em-seg button.is-active {
+  background: rgba(242, 169, 0, 0.16);
+  color: var(--em-amber);
+}
+.em-grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.em-readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+.em-readout > div {
+  background: #0f1115;
+  border: 1px solid var(--em-line);
+  padding: 0.6rem 0.7rem;
+  border-radius: 3px;
+}
+.em-readout__label {
+  font-size: 0.72rem;
+  color: var(--em-muted);
+  letter-spacing: 0.04em;
+}
+.em-readout__value {
+  font-family: 'Bebas Neue', 'ZCOOL QingKe HuangYou', var(--ifm-heading-font-family);
+  font-size: 1.36rem;
+  color: #fff8e8;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+.em-readout__value small {
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.72rem;
+  color: var(--em-muted);
+  margin-left: 0.2rem;
+}
+.em-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  font-size: 0.78rem;
+  color: #b9b4a8;
+}
+.em-legend i {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  margin-right: 0.32rem;
+  vertical-align: 0.05rem;
+}
+
+/* 横幅提示（章节开头） */
+.em-lead {
+  font-size: 1.04rem;
+  color: #c9c3b6;
+  border-left: 2px solid var(--em-red);
+  padding-left: 0.9rem;
+  margin: 1.1rem 0 1.6rem;
+}
+
+/* ------------------------------------------------------------ 首页 */
+.em-home {
+  overflow: hidden;
+}
+.em-hero {
+  position: relative;
+  min-height: min(78vh, 760px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: 2rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 4.2rem 1.4rem 3.4rem;
+}
+.em-hero__copy {
+  position: relative;
+  z-index: 2;
+}
+.em-hero__title {
+  font-family: 'ZCOOL QingKe HuangYou', 'Bebas Neue', var(--ifm-heading-font-family);
+  font-size: clamp(3.2rem, 9vw, 6.2rem);
+  line-height: 0.98;
+  color: #f4efe4;
+  letter-spacing: 0.02em;
+  margin: 0.6rem 0 0.2rem;
+  text-shadow: 0 0 40px rgba(242, 169, 0, 0.16);
+}
+.em-hero__title-en {
+  display: block;
+  font-family: 'Bebas Neue', var(--ifm-heading-font-family);
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  letter-spacing: 0.24em;
+  color: var(--em-amber);
+  margin-bottom: 1.1rem;
+}
+.em-hero__desc {
+  max-width: 36rem;
+  color: #c3beb1;
+  font-size: 1.06rem;
+  line-height: 1.9;
+}
+.em-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+}
+.em-hero__radar {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 480px;
+  width: 100%;
+  justify-self: center;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 169, 0, 0.22);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(242, 169, 0, 0.06), transparent 58%),
+    repeating-linear-gradient(0deg, transparent 0 47px, rgba(242, 169, 0, 0.08) 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, rgba(242, 169, 0, 0.08) 48px);
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.7), 0 0 80px rgba(242, 169, 0, 0.08);
+}
+.em-hero__radar::before,
+.em-hero__radar::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1px dashed rgba(242, 169, 0, 0.18);
+}
+.em-hero__radar::after {
+  inset: 28%;
+  border-style: solid;
+  border-color: rgba(242, 169, 0, 0.14);
+}
+.em-hero__sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 300deg, rgba(242, 169, 0, 0.32) 356deg, transparent 360deg);
+  animation: em-sweep 6.5s linear infinite;
+  mask: radial-gradient(circle, transparent 8%, #000 9%);
+}
+@keyframes em-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.em-hero__dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--em-amber);
+  box-shadow: 0 0 10px rgba(242, 169, 0, 0.9);
+  animation: em-blink 3.2s ease-in-out infinite;
+}
+.em-hero__dot--red {
+  background: var(--em-red);
+  box-shadow: 0 0 10px rgba(217, 58, 43, 0.9);
+}
+@keyframes em-blink {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.em-hero__cross {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34%;
+  height: 1px;
+  background: rgba(242, 169, 0, 0.28);
+  transform: translate(-50%, -50%);
+}
+.em-hero__cross::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: var(--em-cross-h, 160px);
+  background: rgba(242, 169, 0, 0.28);
+  transform: translate(-50%, -50%);
+}
+.em-hero__label {
+  position: absolute;
+  right: 6%;
+  bottom: 10%;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--em-muted);
+}
+.em-home-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3rem 1.4rem;
+  border-top: 1px solid var(--em-line);
+}
+.em-home-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+}
+.em-home-section__title {
+  font-family: 'ZCOOL QingKe HuangYou', 'Bebas Neue', var(--ifm-heading-font-family);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  color: #f4efe4;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+.em-home-section__desc {
+  color: var(--em-muted);
+  font-size: 0.9rem;
+  max-width: 40rem;
+}
+.em-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 1rem;
+}
+.em-card {
+  display: block;
+  background: var(--em-paper);
+  border: 1px solid var(--em-line);
+  padding: 1.15rem 1.2rem 1.3rem;
+  border-radius: 4px;
+  color: inherit;
+  transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+}
+.em-card:hover {
+  border-color: var(--em-amber);
+  background: var(--em-paper-2);
+  transform: translateY(-2px);
+  text-decoration: none;
+  color: inherit;
+}
+.em-card__index {
+  font-family: 'Bebas Neue', var(--ifm-heading-font-family);
+  letter-spacing: 0.18em;
+  color: var(--em-amber);
+  font-size: 0.86rem;
+}
+.em-card__title {
+  font-family: 'ZCOOL QingKe HuangYou', var(--ifm-heading-font-family);
+  font-size: 1.22rem;
+  color: #f4efe4;
+  letter-spacing: 0.03em;
+  margin: 0.35rem 0 0.35rem;
+}
+.em-card__desc {
+  color: #a9a49a;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  margin: 0;
+}
+.em-feature {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: 0.8rem;
+  padding: 1.1rem;
+  background: var(--em-paper);
+  border: 1px solid var(--em-line);
+  border-radius: 4px;
+}
+.em-feature__icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--em-line-strong);
+  color: var(--em-amber);
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  font-family: 'Bebas Neue', var(--ifm-heading-font-family);
+  letter-spacing: 0.05em;
+  font-size: 1.05rem;
+}
+.em-feature__title {
+  font-weight: 700;
+  color: #f4efe4;
+  margin-bottom: 0.15rem;
+}
+.em-feature__desc {
+  color: #a9a49a;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+.em-footer-cta {
+  text-align: center;
+  padding: 3.6rem 1.4rem 4.2rem;
+  border-top: 1px solid var(--em-line);
+}
+.em-footer-cta h2 {
+  font-family: 'ZCOOL QingKe HuangYou', 'Bebas Neue', var(--ifm-heading-font-family);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: #f4efe4;
+  border: 0;
+  margin: 0.4rem 0 1rem;
+}
+
+/* ------------------------------------------------------------ 组件专用 */
+/* 时间轴 */
+.em-timeline {
+  display: grid;
+  gap: 0.55rem;
+}
+.em-timeline__row {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  gap: 0.6rem;
+  align-items: center;
+  cursor: pointer;
+}
+.em-timeline__row.is-active .em-timeline__phase {
+  color: var(--em-amber);
+}
+.em-timeline__phase {
+  font-family: 'Bebas Neue', var(--ifm-heading-font-family);
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+  color: #9d9a90;
+}
+.em-timeline__bar {
+  display: flex;
+  height: 1.25rem;
+  border: 1px solid var(--em-line);
+  border-radius: 2px;
+  overflow: hidden;
+  background: #0f1115;
+}
+.em-timeline__seg {
+  height: 100%;
+  transition: filter 0.15s ease;
+}
+.em-timeline__row:hover .em-timeline__seg {
+  filter: brightness(1.25);
+}
+.em-timeline__seg--delay { background: #3a3f49; }
+.em-timeline__seg--warn { background: #8a6a1e; }
+.em-timeline__seg--shrink { background: #b2452f; }
+.em-timeline__detail {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.55rem;
+}
+.em-timeline__detail > div {
+  background: #0f1115;
+  border: 1px solid var(--em-line);
+  padding: 0.55rem 0.65rem;
+}
+.em-timeline__detail dt {
+  font-size: 0.7rem;
+  color: var(--em-muted);
+  letter-spacing: 0.05em;
+}
+.em-timeline__detail dd {
+  margin: 0.15rem 0 0;
+  font-family: 'Bebas Neue', 'ZCOOL QingKe HuangYou', var(--ifm-heading-font-family);
+  font-size: 1.25rem;
+  color: #f4efe4;
+}
+/* 地图与画布 */
+.em-map-wrap {
+  position: relative;
+  background: #0a0b0d;
+  border: 1px solid var(--em-line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.em-map-wrap canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: grab;
+}
+.em-map-wrap canvas:active {
+  cursor: grabbing;
+}
+.em-map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(12, 13, 16, 0.96);
+  border: 1px solid var(--em-amber);
+  color: #f4efe4;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.76rem;
+  border-radius: 3px;
+  white-space: nowrap;
+  z-index: 3;
+  transform: translate(10px, -50%);
+}
+.em-map-badge {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0.15rem 0.4rem;
+  border-radius: 2px;
+}
+.em-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #0a0b0d;
+  border: 1px solid var(--em-line);
+  border-radius: 3px;
+}
+/* 武器/伤害 */
+.em-ttk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.9rem;
+}
+.em-weapon-card {
+  border: 1px solid var(--em-line);
+  background: #0f1115;
+  padding: 0.85rem;
+  border-radius: 3px;
+}
+.em-weapon-card.is-best {
+  border-color: var(--em-amber);
+  box-shadow: 0 0 0 1px rgba(242, 169, 0, 0.25) inset;
+}
+.em-shots {
+  display: flex;
+  gap: 3px;
+  margin: 0.5rem 0 0.2rem;
+  flex-wrap: wrap;
+}
+.em-shot {
+  width: 0.5rem;
+  height: 1.35rem;
+  background: #3a3f49;
+  border-radius: 1px;
+}
+.em-shot.is-lethal {
+  background: var(--em-red);
+}
+.em-shot.is-miss {
+  background: transparent;
+  border: 1px solid #3a3f49;
+}
+/* 图表通用 */
+.em-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--em-line);
+  background: #0d0f12;
+  border-radius: 3px;
+}
+.em-chart text {
+  fill: #8f8b81;
+  font-size: 7px;
+  font-family: var(--ifm-font-family-monospace);
+}
+.em-chart .axis {
+  stroke: #2d323b;
+  stroke-width: 0.5;
+}
+/* 预测器 */
+.em-sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 1rem;
+}
+@media (max-width: 860px) {
+  .em-sim-grid {
+    grid-template-columns: 1fr;
+  }
+  .em-hero {
+    grid-template-columns: 1fr;
+    padding-top: 2.6rem;
+  }
+  .em-hero__radar {
+    max-width: 340px;
+    order: -1;
+  }
+}
+.em-sim-panel {
+  background: #0f1115;
+  border: 1px solid var(--em-line);
+  padding: 0.8rem;
+  border-radius: 3px;
+}
+/* 转换器 */
+.em-conv {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+.em-conv > label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  color: var(--em-muted);
+  letter-spacing: 0.04em;
+}
+/* 代码/表格微调 */
+.theme-doc-markdown .em-lab + h2 {
+  margin-top: 3.4rem;
+}
+
+@media (max-width: 996px) {
+  .theme-doc-markdown {
+    font-size: 1rem;
+  }
+  .em-hero__title {
+    font-size: clamp(2.6rem, 12vw, 4.2rem);
+  }
+  .em-home-section {
+    padding: 2.2rem 1.1rem;
+  }
+}
