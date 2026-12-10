@@ -54,7 +54,7 @@ python3 scripts/extract-data.py --data-root ../data
 ## 部署到 GitHub Pages
 
 1. 在 GitHub 新建仓库（例如 `erangel-models`）；
-2. 修改 `docusaurus.config.js` 中的 `url`、`baseUrl`、`organizationName`、`projectName` 与 `navbar`/`footer` 里的 GitHub 链接；
+2. 仓库已按 `nailooog/erangel-models` 配置；若使用其他仓库名，修改 `docusaurus.config.js` 的 `baseUrl`、`projectName` 与 GitHub 链接；
 3. 推送 `main` 分支后，在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**；
 4. 工作流会自动构建并发布；也可本地 `npm run build` 后用 `npm run deploy`（需要 gh-pages 权限）。
 

@@ -11,11 +11,11 @@ const config = {
 
   future: {v4: true},
 
-  // ⚠️ 公开到 GitHub Pages 后：把 YOUR_GITHUB_USERNAME 改成你的用户名；
-  // 若仓库名不叫 erangel-models，同时修改 baseUrl / projectName。
-  url: 'https://YOUR_GITHUB_USERNAME.github.io',
+  // 公开地址：https://nailooog.github.io/erangel-models/
+  // 若仓库改名，请同步修改 baseUrl / projectName。
+  url: 'https://nailooog.github.io',
   baseUrl: '/erangel-models/',
-  organizationName: 'YOUR_GITHUB_USERNAME',
+  organizationName: 'nailooog',
   projectName: 'erangel-models',
   deploymentBranch: 'gh-pages',
   trailingSlash: false,
@@ -42,7 +42,7 @@ const config = {
           rehypePlugins: [[rehypeKatex, {strict: false, throwOnError: false}]],
           showLastUpdateTime: true,
           breadcrumbs: true,
-          editUrl: 'https://github.com/YOUR_GITHUB_USERNAME/erangel-models/tree/main/',
+          editUrl: 'https://github.com/nailooog/erangel-models/tree/main/',
         },
         blog: false,
         theme: {
@@ -84,7 +84,7 @@ const config = {
           {to: '/docs/data/repository', position: 'left', label: '数据仓库'},
           {to: '/docs/modeling/circle', position: 'left', label: '模型起步'},
           {
-            href: 'https://github.com/YOUR_GITHUB_USERNAME/erangel-models',
+            href: 'https://github.com/nailooog/erangel-models',
             label: 'GitHub',
             position: 'right',
           },
@@ -115,7 +115,7 @@ const config = {
             items: [
               {
                 label: 'GitHub 仓库',
-                href: 'https://github.com/YOUR_GITHUB_USERNAME/erangel-models',
+                href: 'https://github.com/nailooog/erangel-models',
               },
               {label: '数据来源与许可', to: '/docs/data/repository#数据来源与许可'},
               {label: '第三方字体许可', to: '/docs/intro#字体与第三方资源'},
