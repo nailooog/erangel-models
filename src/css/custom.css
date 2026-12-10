@@ -64,29 +64,30 @@
   --ifm-code-font-size: 92%;
 
   /* 版面（白天） */
-  --em-bg: #f6f1e6;
-  --em-paper: #fffdf7;
-  --em-paper-2: #f8f1e4;
-  --em-inset: #f1e9da;
-  --em-code-bg: #f4ecde;
-  --em-text: #1c1a16;
-  --em-text-soft: #4b453a;
-  --em-muted: #716a5d;
-  --em-muted-2: #918878;
-  --em-bright: #12100c;
-  --em-line: #ddd2c0;
-  --em-line-strong: #c6b9a3;
+  --em-bg: #ffffff;
+  --em-paper: #ffffff;
+  --em-paper-2: #f7f7f5;
+  --em-inset: #f2f2f0;
+  --em-code-bg: #f6f6f4;
+  --em-text: #121212;
+  --em-text-soft: #3f3f3f;
+  --em-muted: #5f5f5f;
+  --em-muted-2: #767676;
+  --em-bright: #000000;
+  --em-line: #e4e4e1;
+  --em-line-strong: #cdcdc8;
   --em-amber: #a86500;
   --em-amber-bright: #f2a900;
   --em-red: #b23526;
   --em-teal: #1f7a6c;
   --em-blue: #2f6db0;
   --em-on-amber: #17110a;
-  --em-shadow: rgba(55, 40, 10, 0.16);
-  --em-glow: rgba(168, 101, 0, 0.10);
-  --em-grid: rgba(60, 45, 15, 0.055);
-  --em-hover: rgba(60, 45, 15, 0.06);
-  --em-nav-bg: rgba(246, 241, 230, 0.92);
+  --em-shadow: rgba(0, 0, 0, 0.14);
+  --em-glow: rgba(242, 169, 0, 0.05);
+  --em-grid: rgba(0, 0, 0, 0.04);
+  --em-hover: rgba(0, 0, 0, 0.05);
+  --em-nav-bg: rgba(255, 255, 255, 0.92);
+  --em-footer-bg: #f7f7f5;
   --em-tooltip-bg: rgba(18, 17, 14, 0.96);
   --em-media-bg: #0a0b0d;
   --em-media-paper: #121418;
@@ -133,28 +134,29 @@
 }
 
 [data-theme='dark'] {
-  --em-bg: #0a0b0d;
-  --em-paper: #121418;
-  --em-paper-2: #171b21;
-  --em-inset: #0f1115;
-  --em-code-bg: #171b21;
-  --em-text: #e9e5db;
-  --em-text-soft: #cfcabd;
-  --em-muted: #9d9a90;
-  --em-muted-2: #77746c;
-  --em-bright: #fff8e8;
-  --em-line: #262a32;
-  --em-line-strong: #343a45;
+  --em-bg: #09090b;
+  --em-paper: #121214;
+  --em-paper-2: #18181b;
+  --em-inset: #101013;
+  --em-code-bg: #17171a;
+  --em-text: #f2f2f2;
+  --em-text-soft: #c9c9c9;
+  --em-muted: #a3a3a3;
+  --em-muted-2: #8c8c8c;
+  --em-bright: #ffffff;
+  --em-line: #29292e;
+  --em-line-strong: #3a3a40;
   --em-amber: #f2a900;
   --em-amber-bright: #f2a900;
   --em-red: #d93a2b;
   --em-teal: #6fd1bd;
   --em-blue: #6aa9ff;
-  --em-shadow: rgba(0, 0, 0, 0.35);
-  --em-glow: rgba(242, 169, 0, 0.07);
-  --em-grid: rgba(255, 255, 255, 0.022);
-  --em-hover: rgba(255, 255, 255, 0.04);
-  --em-nav-bg: rgba(10, 11, 13, 0.92);
+  --em-shadow: rgba(0, 0, 0, 0.5);
+  --em-glow: rgba(242, 169, 0, 0.05);
+  --em-grid: rgba(255, 255, 255, 0.02);
+  --em-hover: rgba(255, 255, 255, 0.05);
+  --em-nav-bg: rgba(9, 9, 11, 0.92);
+  --em-footer-bg: #09090b;
   --ifm-background-color: var(--em-bg);
   --ifm-background-surface-color: var(--em-paper);
   --ifm-navbar-background-color: var(--em-nav-bg);
@@ -215,11 +217,7 @@
 
 body {
   background-color: var(--ifm-background-color);
-  background-image:
-    radial-gradient(1100px 480px at 78% -10%, var(--em-glow), transparent 60%),
-    linear-gradient(var(--em-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--em-grid) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
+  background-image: none;
 }
 
 /* ------------------------------------------------------------ 导航与页脚 */
@@ -258,9 +256,24 @@ body {
   border-color: var(--em-amber);
   color: var(--em-amber);
 }
-.footer {
+.footer,
+.footer.footer--dark {
+  background: var(--em-footer-bg) !important;
+  color: var(--em-text);
   border-top: 1px solid var(--em-line);
   padding: 3.2rem 0 2rem;
+}
+.footer.footer--dark .footer__title {
+  color: var(--em-amber);
+}
+.footer.footer--dark .footer__link-item {
+  color: var(--em-muted);
+}
+.footer.footer--dark .footer__link-item:hover {
+  color: var(--em-text);
+}
+.footer.footer--dark .footer__copyright {
+  color: var(--em-muted);
 }
 .footer__title {
   font-family: var(--ifm-heading-font-family);
@@ -277,7 +290,7 @@ body {
   color: var(--em-text);
 }
 .footer__copyright {
-  color: var(--em-muted-2);
+  color: var(--em-muted);
   font-size: 0.8rem;
   margin-top: 2rem;
   border-top: 1px solid var(--em-line);
@@ -653,7 +666,7 @@ body {
   color: var(--em-amber);
 }
 .em-btn--solid {
-  background: var(--em-amber);
+  background: var(--em-amber-bright);
   color: var(--em-on-amber);
   font-weight: 700;
 }

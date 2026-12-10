@@ -94,7 +94,7 @@ const config = {
           {
             title: '开始阅读',
             items: [
-              {label: '序章 · 这本书讲什么', to: '/docs/intro'},
+              {label: '序章', to: '/docs/intro'},
               {label: '数据仓库与数据字典', to: '/docs/data/repository'},
               {label: '坐标、尺度与版本', to: '/docs/data/coordinates'},
             ],
